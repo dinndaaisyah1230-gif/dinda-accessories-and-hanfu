@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinda Hanfu - Toko Online Hanfu & Aksesori Tradisional China</title>
+    <style>
+        /* CSS untuk Tampilan Merah-Emas Aesthetic */
+        :root {
+            --color-red: #8B0000; /* Merah Marun/Khas China */
+            --color-gold: #FFD700; /* Emas */
+            --color-light: #FFF8DC; /* Krem/Putih Gading */
+            --color-dark: #333333; /* Abu Gelap */
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            text-align: center;
+        }
+
+        header {
+            background-color: var(--color-red);
+            color: var(--color-gold);
+            padding: 20px 0;
+            border-bottom: 5px solid var(--color-gold);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            max-width: 1200px;
+        }
+
+        /* Styling Form Pemesanan */
+        .order-form {
+            background-color: #f7f3e8;
+            border: 2px solid var(--color-gold);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .order-form input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--color-red);
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .order-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--color-red);
+        }
+
+        /* Styling Produk */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px; /* Atur ketinggian gambar */
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 2px solid var(--color-gold);
+        }
+
+        .product-card h3 {
+            color: var(--color-red);
+            margin-top: 0;
+        }
+
+        .product-card .price {
+            font-weight: bold;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            background-color: #25D366; /* Hijau WhatsApp */
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dinda Hanfu</h1>
+        <p>Estetika Keindahan Tradisional China</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="order-form">
+            <h2>📝 Informasi Pemesan</h2>
+            <p>Mohon isi data di bawah ini agar Dinda dapat memproses pesanan Anda dengan cepat.</p>
+            <label for="customerName">Nama Lengkap:</label>
+            <input type="text" id="customerName" placeholder="Contoh: Budi Santoso" required>
+
+            <label for="customerAddress">Alamat Lengkap Pengiriman:</label>
+            <input type="text" id="customerAddress" placeholder="Contoh: Jl. Merdeka No. 10, Kota Bandung, 40111" required>
+
+            <label for="customerPhone">Nomor HP/WhatsApp:</label>
+            <input type="text" id="customerPhone" placeholder="Contoh: 081234567890" required>
+
+            <button onclick="generateWhatsAppLink()" class="whatsapp-button" style="background-color: var(--color-red); width: 100%;">Lanjutkan ke Pemilihan Produk (Simpan Data)</button>
+            <p style="font-size: 0.9em; margin-top: 10px;">*Informasi ini akan otomatis terisi ke dalam format pemesanan Anda.</p>
+        </div>
+
+        <h2>🏮 Koleksi Hanfu & Aksesori</h2>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Hanfu+Musim+Semi" alt="Hanfu Musim Semi">
+                <h3>Hanfu Musim Semi</h3>
+                <p class="price">Rp 550.000</p>
+                <p>Hanfu elegan dengan bordir bunga sakura. Tersedia ukuran S, M, L.</p>
+                <a id="wa-btn-1" href="#" class="whatsapp-button" data-product="Hanfu Musim Semi (Rp 550.000)">🛒 Pesan Sekarang</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Jepit+Rambut+Phoenix" alt="Aksesori Jepit Rambut Phoenix">
+                <h3>Jepit Rambut Phoenix</h3>
+                <p class="price">Rp 125.000</p>
+                <p>Aksesori rambut klasik dengan ukiran burung Phoenix berlapis emas.</p>
+                <a id="wa-btn-2" href="#" class="whatsapp-button" data-product="Jepit Rambut Phoenix (Rp 125.000)">🛒 Pesan Sekarang</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Hanfu+Qipao+Merah+Emas" alt="Hanfu Qipao Merah Emas">
+                <h3>Hanfu Qipao Mewah</h3>
+                <p class="price">Rp 780.000</p>
+                <p>Qipao modern dengan sentuhan Hanfu, sangat cocok untuk acara formal.</p>
+                <a id="wa-btn-3" href="#" class="whatsapp-button" data-product="Hanfu Qipao Mewah (Rp 780.000)">🛒 Pesan Sekarang</a>
+            </div>
+            
+            </div>
+        
+    </div>
+
+    <script>
+        const phoneNumber = "+6287700193017";
+
+        // Fungsi untuk mengamankan teks URL
+        function encodeText(text) {
+            return encodeURIComponent(text.trim());
+        }
+        
+        // Fungsi untuk menyimpan data dan mengaktifkan tombol Pesan
+        function generateWhatsAppLink() {
+            const name = document.getElementById('customerName').value;
+            const address = document.getElementById('customerAddress').value;
+            const phone = document.getElementById('customerPhone').value;
+
+            if (!name || !address) {
+                alert("Mohon lengkapi Nama dan Alamat Anda di formulir Informasi Pemesan!");
+                return;
+            }
+
+            // Simpan data sementara di browser (untuk simulasi sederhana)
+            localStorage.setItem('customerName', name);
+            localStorage.setItem('customerAddress', address);
+            localStorage.setItem('customerPhone', phone);
+            
+            alert("Data Pemesan Tersimpan! Silakan klik tombol 'Pesan Sekarang' pada produk yang Anda inginkan.");
+
+            // Mengganti semua link WhatsApp
+            document.querySelectorAll('.whatsapp-button[data-product]').forEach(button => {
+                const product = button.getAttribute('data-product');
+                const defaultMessage = 
+                    `Halo Dinda Hanfu, saya ingin memesan produk ini:\n\n` +
+                    `*PRODUK:* ${product}\n\n` +
+                    `*DATA PEMESAN:*\n` +
+                    `Nama: ${name}\n` +
+                    `Alamat: ${address}\n` +
+                    `No. HP: ${phone}`;
+                
+                const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeText(defaultMessage)}`;
+                button.href = whatsappURL;
+            });
+        }
+        
+        // Inisialisasi: Memastikan tombol Pesan tidak aktif sebelum data diisi
+        document.addEventListener('DOMContentLoaded', () => {
+             document.querySelectorAll('.whatsapp-button[data-product]').forEach(button => {
+                 button.href = "javascript:void(0)";
+                 button.onclick = () => alert("Mohon isi dan simpan data Anda di bagian 'Informasi Pemesan' terlebih dahulu!");
+             });
+        });
+
+    </script>
+
+</body>
+</html>
